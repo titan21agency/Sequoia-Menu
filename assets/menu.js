@@ -472,6 +472,10 @@
     cur.querySelector('.scroll').replaceWith(sc);
     if (force) sc.scrollTop = y;
     var chips = cur.querySelector('#chips');
+    if (force) {
+      var updatedChips = nx.querySelector('#chips');
+      if (chips.innerHTML !== updatedChips.innerHTML) chips.replaceChildren.apply(chips, updatedChips.children);
+    }
     [].forEach.call(chips.querySelectorAll('[data-go]'), function (c, j) { c.setAttribute('aria-current', String(j === i)); });
     var on = chips.querySelector('[aria-current="true"]');
     if (on) chips.scrollTo({ left: Math.max(0, on.offsetLeft - chips.clientWidth / 2 + on.offsetWidth / 2), behavior: 'smooth' });
