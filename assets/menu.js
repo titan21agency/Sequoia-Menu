@@ -30,6 +30,12 @@
       ['Blueberry Smoothie', 110, 'سموذي بلوبيري'], ['Mango Smoothie', 120, 'سموذي مانجو'], ['Strawberry Smoothie', 120, 'سموذي فراولة'], ['Mixed Berry Smoothie', 115, 'سموذي ميكس بيري'],
       ['Kiwi Smoothie', 110, 'سموذي كيوي'], ['Passion Fruit Smoothie', 120, 'سموذي باشن فروت'], ['Cola Smoothie', 115, 'سموذي كولا'], ['Watermelon Smoothie', 120, 'سموذي بطيخ'],
       ['Peach Smoothie', 115, 'سموذي خوخ'], ['Mixed Piña Colada', 135, 'ميكس بينا كولادا'], ['Lemon Smoothie', 90, 'سموذي ليمون'], ['Lemon Mint Smoothie', 100, 'سموذي ليمون نعناع']] }] },
+    { title: 'Bakery', ar: 'مخبوزات', groups: [{ items: [
+      ['Plain Croissant', 95, 'كرواسون سادة'],
+      ['Mixed Cheese Croissant', 125, 'كرواسون ميكس جبن'],
+      ['Roast Beef Croissant', 130, 'كرواسون روست بيف'],
+      ['Turkey & Cheddar Croissant', 145, 'كرواسون تركي وشيدر'],
+      ['Nutella Croissant', 160, 'كرواسون نوتيلا']] }] },
     { title: 'Desserts', ar: 'حلويات', groups: [{ items: [
       ['Molten Cake', 130, 'مولتن كيك'], ['Red Velvet Cake', 105, 'ريد فيلفت كيك'], ['Cheesecake', 135, 'تشيز كيك'], ['Chocolate Fudge', 135, 'شوكولاتة فدج'],
       ['San Sebastian', 145, 'سان سيباستيان'], ['Brownies', 125, 'براونيز'], ['Ferrero Rocher', 140, 'فيريرو روشيه'],
@@ -38,13 +44,7 @@
       ['Classic Waffle', 125, 'وافل كلاسيك'], ['Classic Pancake', 105, 'بان كيك كلاسيك']] }] },
     { title: 'Extras', ar: 'إضافات', groups: [
       { label: 'Additional Drinks', ar: 'مشروبات إضافية', items: [['Small Mineral Water', 15, 'مياه معدنية صغيرة'], ['Red Bull', 100, 'ريد بول'], ['Red Bull Mojito', 170, 'موهيتو ريد بول']] },
-      { label: 'Additions', ar: 'إضافات', items: [['Latte Art', 35, 'لاتيه آرت'], ['Sauce', 25, 'صوص'], ['Milk', 15, 'لبن']] }] },
-    { title: 'Bakery', ar: 'مخبوزات', groups: [{ items: [
-      ['Plain Croissant', 95, 'كرواسون سادة'],
-      ['Mixed Cheese Croissant', 125, 'كرواسون ميكس جبن'],
-      ['Roast Beef Croissant', 130, 'كرواسون روست بيف'],
-      ['Turkey & Cheddar Croissant', 145, 'كرواسون تركي وشيدر'],
-      ['Nutella Croissant', 160, 'كرواسون نوتيلا']] }] }
+      { label: 'Additions', ar: 'إضافات', items: [['Latte Art', 35, 'لاتيه آرت'], ['Sauce', 25, 'صوص'], ['Milk', 15, 'لبن']] }] }
   ];
 
   // ---- Language: English by default, Arabic on request ----
