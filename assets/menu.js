@@ -38,7 +38,13 @@
       ['Classic Waffle', 125, 'وافل كلاسيك'], ['Classic Pancake', 105, 'بان كيك كلاسيك']] }] },
     { title: 'Extras', ar: 'إضافات', groups: [
       { label: 'Additional Drinks', ar: 'مشروبات إضافية', items: [['Small Mineral Water', 15, 'مياه معدنية صغيرة'], ['Red Bull', 100, 'ريد بول'], ['Red Bull Mojito', 170, 'موهيتو ريد بول']] },
-      { label: 'Additions', ar: 'إضافات', items: [['Latte Art', 35, 'لاتيه آرت'], ['Sauce', 25, 'صوص'], ['Milk', 15, 'لبن']] }] }
+      { label: 'Additions', ar: 'إضافات', items: [['Latte Art', 35, 'لاتيه آرت'], ['Sauce', 25, 'صوص'], ['Milk', 15, 'لبن']] }] },
+    { title: 'Bakery', ar: 'مخبوزات', groups: [{ items: [
+      ['Plain Croissant', 95, 'كرواسون سادة'],
+      ['Mixed Cheese Croissant', 125, 'كرواسون ميكس جبن'],
+      ['Roast Beef Croissant', 130, 'كرواسون روست بيف'],
+      ['Turkey & Cheddar Croissant', 145, 'كرواسون تركي وشيدر'],
+      ['Nutella Croissant', 160, 'كرواسون نوتيلا']] }] }
   ];
 
   // ---- Language: English by default, Arabic on request ----
