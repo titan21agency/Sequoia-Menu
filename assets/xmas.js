@@ -3,7 +3,9 @@
 (function () {
   'use strict';
   var C = (window.SEQUOIA_CONFIG || {}).CHRISTMAS, force = /[?&]xmas=([01])(&|$)/.exec(location.search);
-  var d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  var d = new Date();
+  d.setHours(d.getHours() - ((C && C.DAY_ENDS) || 0));   // after midnight still counts as the evening before
+  var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   if (force ? force[1] === '0' : !(C && today >= C.FROM && today <= C.TO)) return;
 
   document.documentElement.classList.add('xmas');
