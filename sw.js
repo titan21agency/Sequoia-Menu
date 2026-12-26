@@ -8,7 +8,7 @@
  */
 'use strict';
 const VERSION = 'sq-v1';
-const SHELL = ['./', 'index.html', 'assets/fonts.css', 'assets/config.js', 'assets/landing-data.js', 'assets/landing.js', 'assets/orders.js', 'assets/menu.js'];
+const SHELL = ['./', 'index.html', 'assets/fonts.css', 'assets/config.js', 'assets/landing-data.js', 'assets/landing.js', 'assets/orders.js', 'assets/xmas.js', 'assets/xmas/xmas.css', 'assets/menu.js'];
 const SKIP = /^\/(api\/|captain-|setup-|admin-)/;
 
 self.addEventListener('install', e => {

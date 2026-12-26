@@ -1,0 +1,52 @@
+/* Christmas look. Everything here is behind html.xmas, which assets/xmas.js sets only between the dates in
+   assets/config.js (CHRISTMAS), so the menu returns to its normal look by itself. */
+.xmas{--wine:#4A0A10;--wine-deep:#1B0304;--xgold:#E6BC73;--navy-deep:#1B0304;--band:#2A0508}
+.xmas .app{background:radial-gradient(120% 60% at 50% 42%,rgba(150,22,32,.42),rgba(150,22,32,0)),linear-gradient(180deg,rgba(20,2,3,.45),rgba(20,2,3,0) 40%,rgba(20,2,3,.35)),url(curtain-mid.webp) center/100% 100% no-repeat,var(--wine)}
+.xmas .lang,.xmas .acct,.xmas .srow a{background-color:rgba(27,3,4,.45)}
+.xmas .jhead{background:var(--wine)}
+.xmas .jhead .stripe:first-child{background:var(--xgold)!important}
+.xmas .below{background:linear-gradient(180deg,var(--band) 0,rgba(42,5,8,0) 260px)}
+.xmas .cvscroll:not(.cvsolo)>.cover::after{background:linear-gradient(180deg,rgba(42,5,8,0),var(--band))}
+.xmas .call:not(.other):not(.sent){background:var(--xgold);color:var(--wine-deep)}
+.xmas .scrim{background:rgba(20,2,3,.66)}
+.xmas .jhead>div .caps{white-space:nowrap}
+@media (max-width:374px){.xmas .jhead .display{font-size:24px!important}}
+
+/* cover: garland on top, account and language on the two sides of the first line */
+.xmas .cover{padding-top:calc(62px + env(safe-area-inset-top,0px))}
+.xmas .cover .xtop{left:14px;right:14px;justify-content:space-between;top:calc(50px + env(safe-area-inset-top,0px))!important}
+.xmas .cover .est{color:var(--xgold);letter-spacing:.2em}
+.xmas .cover .est i{display:none}
+.xmas .cover>svg[role=img]{width:92px!important;margin-top:26px!important}
+.xmas .cover .xmascot{width:206px!important;max-width:54vw!important;margin-top:14px!important}
+/* the row of trees from the cups */
+.xmas .forest{height:74px!important;bottom:148px;opacity:.13!important;background:url(../tree-cream.webp) center bottom/auto 100% repeat-x;-webkit-mask-image:none;mask-image:none}
+.xmas .thanks .forest{bottom:0}
+.xgar{position:absolute;top:env(safe-area-inset-top,0px);left:0;width:100%;height:46px;overflow:visible;pointer-events:none}
+.xgar circle{animation:xtw 2.8s ease-in-out infinite}
+.xgar circle:nth-of-type(3n+1){animation-delay:-.9s}
+.xgar circle:nth-of-type(3n+2){animation-delay:-1.9s}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.45}}
+.xsnow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1!important}
+.xsnow i{position:absolute;top:-10px;border-radius:50%;background:#FFF7EA;animation:xfall linear infinite}
+@keyframes xfall{from{transform:translate3d(0,0,0)}to{transform:translate3d(24px,960px,0)}}
+
+/* poster shown after the scan. The poster is 4:5 and phones are taller, so it is split at a clean row of the curtain:
+   headline on top, cups at the bottom, and the curtain between them stretches to fill the screen. */
+.xs{--w:min(100vw,480px);--h:100vh;--pw:max(var(--w),min((var(--h) - 92px)*.8,var(--w)*1.12));
+  position:fixed;z-index:70;top:0;left:50%;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2);overflow:hidden;background:var(--wine-deep)}
+@supports (height:100dvh){.xs{--h:100dvh}}
+@media (min-width:520px){.xs{--h:min(100vh,900px);top:max(0px,calc((100vh - 900px)/2));border-radius:28px}}
+.xs-art{position:absolute;top:0;bottom:0;left:50%;width:var(--pw);margin-left:calc(var(--pw)/-2);display:flex;flex-direction:column}
+.xs-art div{flex:0 0 auto}
+.xs-art .t{flex:1 1 0;background:url(curtain-top.webp) 0 0/100% 100%}
+.xs-art .a{height:calc(var(--pw)*.4);background:url(poster.webp) 0 0/100% auto no-repeat}
+.xs-art .m{flex:1 1 0;margin:-1px 0;background:url(curtain-mid.webp) 0 0/100% 100%}
+.xs-art .b{height:calc(var(--pw)*.85);background:url(poster.webp) 0 100%/100% auto no-repeat}
+.xs-art .f{height:58px}
+.xs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;pointer-events:none;background:linear-gradient(180deg,rgba(27,3,4,0),var(--wine-deep) 66%)}
+.xs-x{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,247,234,.6);background:rgba(27,3,4,.6);color:#FFF7EA;display:grid;place-items:center;padding:0}
+.xs-go{position:absolute;z-index:2;left:24px;right:24px;bottom:max(20px,env(safe-area-inset-bottom));height:54px;border:0;border-radius:999px;background:#FFF7EA;color:var(--wine);font-family:'Barlow',sans-serif;font-weight:700;font-size:16px;letter-spacing:.14em}
+.xs-go:lang(ar){font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:0;font-size:18px}
+.xs.bye{opacity:0;transform:translateY(-14px);transition:opacity 240ms ease,transform 240ms var(--ease-out);animation:none}
+@media (prefers-reduced-motion:reduce){.xgar circle{animation:none}.xsnow{display:none}.xs.bye{transform:none}}

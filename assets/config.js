@@ -5,6 +5,9 @@
 (function () {
   'use strict';
   window.SEQUOIA_CONFIG = Object.freeze({
+    // Christmas poster and look (assets/xmas.js): first and last day, both included. Off by itself after TO.
+    CHRISTMAS: Object.freeze({ FROM: '2026-12-01', TO: '2027-01-07' }),
+
     // Google review link: used by the in-app review invite, the WhatsApp message and the QR code.
     GOOGLE_REVIEW_URL: 'https://g.page/r/CdlSTIN6djjmEBE/review',
 

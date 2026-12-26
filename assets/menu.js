@@ -8,7 +8,8 @@
       ['Turkish Coffee — Single', 45, 'قهوة تركي سنجل'], ['Turkish Coffee — Double', 55, 'قهوة تركي دبل'], ['Tea', 35, 'شاي'], ['Flavored Tea', 40, 'شاي بنكهات'],
       ['Cappuccino', 85, 'كابتشينو'], ['Espresso — Single', 55, 'إسبريسو سنجل'], ['Espresso — Double', 70, 'إسبريسو دبل'], ['Americano', 70, 'أمريكانو'],
       ['Macchiato — Single', 60, 'ماكياتو سنجل'], ['Macchiato — Double', 75, 'ماكياتو دبل'], ['Cortado', 85, 'كورتادو'], ['Flat White', 125, 'فلات وايت'],
-      ['Hot Spanish Latte', 135, 'سبانش لاتيه سخن'], ['French Coffee', 60, 'قهوة فرنساوي'], ['Nescafé', 75, 'نسكافيه']] }] },
+      ['Hot Spanish Latte', 135, 'سبانش لاتيه سخن'], ['French Coffee', 60, 'قهوة فرنساوي'], ['Nescafé', 75, 'نسكافيه'],
+      ['Hot Chocolate', 90, 'هوت شوكلت'], ['Hot Latte', 110, 'لاتيه سخن'], ['Hot Mocha', 115, 'موكا سخنة']] }] },
     { title: 'Iced Coffee', ar: 'قهوة مثلجة', groups: [{ items: [
       ['Iced Latte', 95, 'آيس لاتيه'], ['Iced Cappuccino', 115, 'آيس كابتشينو'], ['Iced Spanish Latte', 140, 'آيس سبانش لاتيه'], ['Iced Americano', 100, 'آيس أمريكانو'],
       ['Iced Mocha', 125, 'آيس موكا'], ['Iced White Mocha', 135, 'آيس وايت موكا'], ['Iced Caramel Latte', 110, 'آيس كراميل لاتيه']] }] },
@@ -44,7 +45,7 @@
       ['Classic Waffle', 125, 'وافل كلاسيك'], ['Classic Pancake', 105, 'بان كيك كلاسيك']] }] },
     { title: 'Extras', ar: 'إضافات', groups: [
       { label: 'Additional Drinks', ar: 'مشروبات إضافية', items: [['Small Mineral Water', 15, 'مياه معدنية صغيرة'], ['Red Bull', 100, 'ريد بول'], ['Red Bull Mojito', 170, 'موهيتو ريد بول']] },
-      { label: 'Additions', ar: 'إضافات', items: [['Latte Art', 35, 'لاتيه آرت'], ['Sauce', 25, 'صوص'], ['Milk', 15, 'لبن']] }] }
+      { label: 'Additions', ar: 'إضافات', items: [['Latte Art', 35, 'لاتيه آرت'], ['Sauce', 25, 'صوص'], ['Milk', 15, 'لبن'], ['Marshmallow', 30, 'مارشميلو']] }] }
   ];
 
   // ---- Language: English by default, Arabic on request ----
@@ -68,6 +69,8 @@
       soldOut: 'خلص', preview: 'معاينة المسودة · الزباين لسه مش شايفين التعديلات دي'
     }
   };
+  var XMAS = window.SequoiaXmas;   // assets/xmas.js, only during the Christmas dates
+  if (XMAS) ['en', 'ar'].forEach(function (l) { Object.assign(TXT[l], XMAS.txt[l]); });
   var lang = 'en';
   try { lang = localStorage.getItem('sq-lang') === 'ar' ? 'ar' : 'en'; } catch (_) {}
   function T(k) { return TXT[lang][k]; }
@@ -101,11 +104,11 @@
     // the first screen is the cover as before; the cover page now scrolls to the journal, clubs and social links
     var L = window.SequoiaLanding;
     return '<section class="screen cvscroll' + (L ? '' : ' cvsolo') + '"><div class="cover">' +
-      '<div class="forest" aria-hidden="true" style="height:360px;opacity:.55"></div>' +
-      '<span style="position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-end:14px;display:flex;gap:8px;z-index:2">' + acctBtn() + langBtn() + '</span>' +
+      '<div class="forest" aria-hidden="true" style="height:360px;opacity:.55"></div>' + (XMAS ? XMAS.decor : '') +
+      '<span class="xtop" style="position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-end:14px;display:flex;gap:8px;z-index:2">' + acctBtn() + langBtn() + '</span>' +
       '<div class="est caps"><i></i><span>' + T('est') + '</span><i></i></div>' +
       LOGO +
-      '<img class="bob" src="assets/mascot-walkman.webp" alt="Sequoia\'s Walkman mascot waving" width="700" height="901" style="position:relative;width:184px;max-width:48vw;height:auto;margin-top:16px">' +
+      '<img class="bob xmascot" src="' + (XMAS ? XMAS.mascot : 'assets/mascot-walkman.webp') + '" alt="Sequoia\'s Walkman mascot waving" width="700" height="' + (XMAS ? 901 : 901) + '" style="position:relative;width:184px;max-width:48vw;height:auto;margin-top:16px">' +
       '<p class="serif-i" style="position:relative;margin:22px 0 0;font-size:21px;line-height:1.3;text-align:center">' + T('tagline') + '</p>' +
       '<div style="flex:1 1 auto;min-height:24px"></div>' +
       '<button class="press btn-primary" data-go="#tracks"><svg class="flip" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>' + T('open') + '</span></button>' +
